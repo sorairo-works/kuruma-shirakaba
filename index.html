@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 架空のお店なので、検索結果に出さないようにお願いする印（検索に出したいときは、次の1行を消す） -->
+<meta name="robots" content="noindex">
+<title>くるま買取 しらかば｜はじめての売却でも、まずは金額だけ（制作見本）</title>
+<meta name="description" content="札幌の車買取専門店「くるま買取 しらかば」。はじめての売却でも、まずは金額だけ。LINEやフォームで気軽に聞いてみてください。※架空の店舗を想定した制作見本です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   0. 全体の設定
+   ========================================================= */
+
+/* --- 色（仕様書の表の色だけを使う） --- */
+:root {
+  --cream: #FBF8F1;   /* 背景（基本）生成り */
+  --sky:   #E3F3FA;   /* うすい水色 */
+  --mint:  #E2F5EE;   /* うすいミント */
+  --sky2:  #BFE3F2;   /* 水色（アイコン・小さな飾り） */
+  --mint2: #C5EBDD;   /* ミント（アイコン・小さな飾り） */
+  --teal:  #2F7F8C;   /* 深めの青緑（ボタン・大事な見出し） */
+  --text:  #44525A;   /* やわらかい濃いグレー（文字） */
+  --white: #FFFFFF;   /* 白（カードや枠の中） */
+
+  --radius-l: 28px;
+  --radius-m: 20px;
+  --radius-s: 14px;
+  --curve: 72px;      /* 色の面の、片方だけ大きく丸い角 */
+  --shadow: 0 10px 30px rgba(68, 82, 90, 0.07);
+  --shadow-soft: 0 4px 16px rgba(68, 82, 90, 0.06);
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", "Kosugi Maru", "M PLUS Rounded 1c", sans-serif;
+  --bar-h: 84px;      /* 画面の下に固定するボタンの高さ */
+}
+
+/* --- 基本 --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  background: var(--cream);
+  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+
+  /* 文字の区切り方
+     ・「、」「。」や空白のところでだけ改行する（ことばの途中で切らない）
+     ・「ー」や「。」が行のはじめに来ないようにする
+     ・どうしても入りきらないときだけ、途中で折り返す
+     ※文の中の <wbr> は「幅が足りないときだけ、ここで改行してよい」という印。
+       <br> は画面の幅に関係なく必ず改行するので、使う場所をしぼっている */
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+svg { display: block; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
+
+/* --- 幅と余白 --- */
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 88px 0; }
+
+/* --- 色の面 ---
+   地の色は生成り。その上に、片方の角だけ大きく丸い、広い色の面を置く。
+   sheet：白い面（左上と右下が大きく丸い）
+   panel：水色・ミントの面（パソコンでは、片側だけ画面の端まで届く） */
+.sheet { background: var(--white); border-radius: var(--curve) 0 var(--curve) 0; }
+.panel { position: relative; isolation: isolate; }
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.panel-sky::before  { background: var(--sky); }
+.panel-mint::before { background: var(--mint); }
+.to-right::before { border-radius: var(--curve) 0 0 0; }   /* 右の端まで届く面 */
+.to-left::before  { border-radius: 0 0 var(--curve) 0; }   /* 左の端まで届く面 */
+.gap-top    { margin-top: 48px; }      /* 面と面のあいだに、生成りの余白をあける */
+.gap-bottom { margin-bottom: 48px; }
+.nowrap { white-space: nowrap; }   /* 途中で改行しない */
+
+/* とても小さな画面（幅360px未満）では、左右の余白を少しだけ狭くする */
+@media (max-width: 359px) {
+  .container { padding: 0 14px; }
+}
+@media (min-width: 960px) {
+  :root { --curve: 160px; }
+  .container { padding: 0 40px; }
+  .section { padding: 136px 0; }
+  .gap-top    { margin-top: 96px; }
+  .gap-bottom { margin-bottom: 96px; }
+  /* 色の面の片側を、画面の端から少し離す */
+  .to-right::before { left: min(10vw, max(16px, 50% - 600px)); border-radius: var(--curve) 0 0 var(--radius-l); }
+  .to-left::before  { right: min(10vw, max(16px, 50% - 600px)); border-radius: 0 var(--radius-l) var(--curve) 0; }
+}
+
+/* =========================================================
+   共通の部品
+   ========================================================= */
+
+/* --- 見出し（小さな英字＋日本語） --- */
+.sec-head { text-align: center; margin-bottom: 48px; }
+.en {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding-left: 0.35em;           /* 字間ぶんの中央ずれを直す */
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.sec-head h2 { font-size: 24px; font-weight: 700; line-height: 1.7; letter-spacing: 0.08em; color: var(--teal); }
+.sec-head .lead { margin-top: 16px; line-height: 2.2; letter-spacing: 0.08em; }
+
+@media (min-width: 960px) {
+  .sec-head { margin-bottom: 72px; }
+  .sec-head h2 { font-size: 30px; }
+}
+
+/* --- ボタン --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(47, 127, 140, 0.22);
+}
+.btn:hover { box-shadow: 0 10px 22px rgba(47, 127, 140, 0.26); }
+.btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+.btn-row { display: grid; gap: 12px; }
+.btn-row .btn { width: 100%; }
+
+@media (min-width: 600px) {
+  .btn-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- 写真（images フォルダの中の写真を表示する） --- */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;              /* 枠の形に合わせて、写真の端を少し切って表示する */
+  border-radius: var(--radius-l);
+  background: var(--sky);         /* 写真が表示されるまでの色 */
+}
+
+/* --- 写真の後ろに、淡い色の面をずらして敷く ---
+   photo-word：写真の角に添える短い一言 */
+.photo-set { position: relative; isolation: isolate; }
+.photo-set::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.photo-word {
+  position: absolute;
+  left: 12px;
+  bottom: -32px;
+  padding: 8px 16px;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--teal);
+}
+@media (min-width: 960px) {
+  .photo-word { left: 24px; padding: 10px 24px; letter-spacing: 0.08em; }
+}
+
+/* --- 白いカードと丸いアイコン --- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow);
+  padding: 28px 24px;
+}
+.icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--sky2);
+  color: var(--teal);
+}
+.icon-circle.is-mint { background: var(--mint2); }
+.icon-circle svg { width: 30px; height: 30px; }
+
+/* =========================================================
+   ヘッダー（店名を文字だけで表示・メニューなし）
+   ========================================================= */
+.site-header { padding: 20px 0 8px; }
+.site-header .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  text-decoration: none;
+}
+.brand-sub { font-size: 13px; letter-spacing: 0.06em; }
+
+@media (min-width: 960px) {
+  .site-header { padding: 32px 0 16px; }
+  .brand { font-size: 22px; }
+}
+
+/* =========================================================
+   1. ファーストビュー
+   ========================================================= */
+.hero { padding: 16px 0 104px; overflow-x: clip; }   /* 色の面が画面の右にはみ出す分は見せない */
+.hero-grid { display: grid; gap: 32px; }
+.hero h1 {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.65;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+}
+.hero-body > p { line-height: 2.2; letter-spacing: 0.08em; }
+.hero-actions { margin-top: 28px; }
+@media (max-width: 359px) {
+  .hero h1 { font-size: 24px; }
+}
+
+/* 写真の後ろの面：車と同じミント。画面の右の端まで届く */
+.hero-photo { margin-bottom: 68px; }   /* 色の面と、下の文のあいだをあける */
+.hero-photo::before { top: -28px; bottom: -56px; left: 38%; right: -100vw; background: var(--mint2); border-radius: 0 0 0 var(--curve); }
+/* さらに後ろに、同じミントのうすい面を重ねて、色に奥行きを出す */
+.hero-photo::after { content: ""; position: absolute; z-index: -2; top: -28px; bottom: -80px; left: 18%; right: -100vw; background: var(--mint); border-radius: 0 0 0 var(--curve); }
+
+/* 写真の枠：1枚だけ（動きは保留中のため、切り替えなし） */
+.hero-frame {
+  aspect-ratio: 3 / 2;            /* スマホ：写真の形そのまま */
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+.hero-frame .photo { border-radius: 0; }
+
+/* タブレット・小さめのウィンドウ（幅600px以上）：
+   文字を左、写真の枠を右に並べる（枠が画面いっぱいに大きくなりすぎないように） */
+@media (min-width: 600px) {
+  .hero { padding: 24px 0 112px; }
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "title photo" "body photo";
+    align-items: center;
+    column-gap: 32px;
+    row-gap: 20px;
+  }
+  .hero-title { grid-area: title; align-self: end; }
+  .hero-body  { grid-area: body; align-self: start; }
+  .hero-photo { grid-area: photo; margin-bottom: 0; }
+  /* 画面の幅に合わせて文字の大きさを少し変え、「はじめての売却でも、」を1行に収める */
+  .hero h1 { font-size: clamp(22px, 3.4vw, 27px); }
+  .hero-frame { aspect-ratio: 1 / 1; }   /* タブレット：正方形 */
+  .hero-actions .btn-row { grid-template-columns: 1fr; max-width: 360px; }
+}
+
+/* パソコン（幅960px以上）：写真の枠を少し広く、横長にする */
+@media (min-width: 960px) {
+  .hero { padding: 40px 0 224px; }
+  .hero-photo::before { top: -160px; bottom: -80px; left: 46%; }   /* ページの一番上から、写真の下まで */
+  .hero-photo::after  { top: -160px; bottom: -128px; left: 24%; }
+  .hero-grid { grid-template-columns: 5fr 7fr; column-gap: 56px; row-gap: 24px; }
+  .hero h1 { font-size: clamp(30px, 3.3vw, 36px); line-height: 1.7; }
+  .hero-frame { aspect-ratio: 5 / 4; }   /* パソコン：少し横長 */
+}
+
+/* =========================================================
+   2. お悩み共感（WORRIES）
+   ========================================================= */
+.worry-grid { display: grid; gap: 14px; }
+.worry {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: var(--radius-m);
+  background: var(--cream);
+}
+.worry p { font-size: 17px; font-weight: 500; line-height: 1.7; }
+.worry-answer {
+  margin-top: 56px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 2.4;
+  letter-spacing: 0.1em;
+}
+.worry-answer strong { color: var(--teal); }
+
+@media (min-width: 600px) {
+  .worry-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .worry-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .worry { flex-direction: column; padding: 32px 20px; text-align: center; }
+}
+
+/* =========================================================
+   3. 3つの約束（PROMISE）
+   ========================================================= */
+.promise-grid { display: grid; gap: 20px; }
+.promise { padding: 36px 24px; text-align: center; }
+.promise .num {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  color: var(--teal);
+}
+.promise .icon-circle { width: 76px; height: 76px; margin: 0 auto 20px; }
+.promise .icon-circle svg { width: 36px; height: 36px; }
+.promise h3 { margin-bottom: 10px; font-size: 19px; font-weight: 700; line-height: 1.6; color: var(--teal); }
+
+@media (min-width: 960px) {
+  .promise-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+}
+
+/* =========================================================
+   4. 問い合わせボタン（1回目）
+   ========================================================= */
+.cta-band { padding: 64px 0; }
+.cta-box {
+  display: grid;
+  overflow: hidden;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: var(--radius-l) var(--radius-l) var(--curve) var(--radius-l);
+  background: var(--mint);
+  text-align: center;
+}
+/* 写真と、ミントの面を、すき間なく並べる（スマホは上下、広い画面は左右） */
+.cta-photo { aspect-ratio: 3 / 2; height: auto; border-radius: 0; }
+.cta-text { align-self: center; padding: 44px 24px 56px; }
+.cta-box h2 { font-size: 22px; font-weight: 700; line-height: 1.6; color: var(--teal); }
+.cta-box p { margin-top: 12px; }
+.cta-box .btn-row { margin-top: 28px; }
+
+@media (min-width: 760px) {
+  .cta-box { grid-template-columns: 1fr 1fr; }
+  .cta-photo { aspect-ratio: auto; height: 100%; min-height: 420px; }
+  .cta-box .btn-row { grid-template-columns: 1fr; }
+}
+@media (min-width: 960px) {
+  .cta-band { padding: 112px 0; }
+  .cta-text { padding: 72px 56px; }
+  .cta-box h2 { font-size: 26px; }
+}
+
+/* =========================================================
+   5. 買取の流れ（FLOW）
+   ========================================================= */
+.flow-list { display: grid; gap: 14px; }
+.flow-item {
+  position: relative;
+  padding: 22px 20px;
+  border-radius: var(--radius-m);
+  background: var(--cream);
+}
+.step-num {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--white);
+  line-height: 1.1;
+}
+.step-num small { font-size: 9px; letter-spacing: 0.2em; }
+.step-num span { font-size: 18px; font-weight: 700; }
+.flow-item h3 {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  margin: -4px 0 8px;
+  padding-left: 66px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.flow-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 20px 22px;
+  border-radius: var(--radius-m);
+  background: var(--sky);
+}
+.flow-note .icon-circle { width: 52px; height: 52px; background: var(--white); }
+.flow-note .icon-circle svg { width: 26px; height: 26px; }
+.flow-note strong { color: var(--teal); }
+
+/* 広い画面では2つずつ並べる（4つ横並びだと文が細かく折り返すため） */
+@media (min-width: 600px) {
+  .flow-list { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .flow-list { gap: 20px; max-width: 900px; margin: 0 auto; }
+  .flow-item { padding: 26px 28px; }
+  .step-num { top: 24px; left: 26px; }
+  .flow-item h3 { padding-left: 70px; }
+  .flow-note { max-width: 900px; margin-left: auto; margin-right: auto; }
+}
+
+/* =========================================================
+   6. 金額の決まり方（PRICE）
+   ========================================================= */
+.price-grid { display: grid; gap: 16px; }
+.price-item { display: flex; align-items: center; gap: 18px; }
+.price-item h3 { margin-bottom: 2px; font-size: 18px; font-weight: 700; line-height: 1.6; color: var(--teal); }
+
+@media (min-width: 960px) {
+  .price-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .price-item { flex-direction: column; padding: 36px 24px; text-align: center; }
+}
+
+/* =========================================================
+   7. 買い取れる車（CARS）
+   ========================================================= */
+/* 目に入る順番：① 大切に乗ってきた車を〜 → ② 車の種類 → ③ こんな車も */
+.cars-grid { display: grid; gap: 28px; }
+
+/* ① いちばん伝えたい一言：枠に入れず、大きな文字で見せる */
+.car-quote {
+  font-size: 26px;               /* 見出し（24px）より大きく */
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+}
+@media (max-width: 359px) {
+  .car-quote { font-size: 23px; }
+}
+
+/* ② 車の種類：1枚の白い枠に3つまとめる */
+.car-types {
+  display: grid;
+  grid-template-columns: 2fr 3fr 2fr;
+  padding: 18px 6px 16px;
+  border-radius: var(--radius-m);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.car-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.car-type + .car-type { border-left: 1px solid var(--mint); }
+@media (max-width: 359px) {
+  .car-type { font-size: 15px; letter-spacing: 0; }
+}
+.car-type .icon-circle { width: 44px; height: 44px; }
+.car-type .icon-circle svg { width: 26px; height: 26px; }
+/* 「このほかの車も〜」の一言 */
+.car-more { margin-top: 12px; text-align: center; font-weight: 500; }
+
+/* ③ 「こんな車も」：言葉と一覧を、うすいミントの枠1つにまとめる */
+.car-ok-box { margin-top: 24px; padding: 18px 20px 20px; border-radius: var(--radius-m); background: var(--mint); }
+.car-ok-title { margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+.car-ok { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.car-ok li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+.car-ok li svg { width: 14px; height: 14px; color: var(--teal); }
+
+.cars-photo { aspect-ratio: 4 / 3; height: auto; }
+/* 写真の後ろのミントの面：左の下にずらす */
+.cars-photo-set { margin: 0 0 52px 20px; }
+.cars-photo-set::before { top: 48px; bottom: -52px; left: -40px; right: 28%; background: var(--mint2); border-radius: 0 0 var(--curve) 0; }
+.cars-photo-set .photo-word { left: auto; right: 0; }
+
+@media (min-width: 600px) {
+  .car-quote { font-size: 30px; }
+  .car-types { grid-template-columns: repeat(3, 1fr); }
+}
+/* パソコン：左に①→②③、右に写真 */
+@media (min-width: 960px) {
+  .cars-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "quote photo" "info photo";
+    column-gap: 72px;
+    row-gap: 32px;
+  }
+  .car-quote { grid-area: quote; align-self: end; font-size: clamp(33px, 3.5vw, 35px); }
+  .car-info  { grid-area: info; align-self: start; }
+  .cars-photo-set { grid-area: photo; align-self: center; }
+  .cars-photo-set { margin: 0; }
+  .cars-photo-set .photo-word { right: 24px; }
+  .cars-photo-set::before { top: -64px; bottom: 72px; left: 34%; right: -32px; border-radius: 0 var(--curve) 0 0; }
+}
+
+/* 幅が足りるときは、2列にそろえて読みやすくする */
+@media (min-width: 1100px) {
+  .car-ok-box { padding: 20px 28px 22px; }
+  .car-ok { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 32px; }
+}
+
+/* =========================================================
+   8. お客様の声（VOICE）
+   ========================================================= */
+.voice-grid { display: grid; gap: 20px; max-width: 640px; margin: 0 auto; }
+.voice-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--mint2);
+  color: var(--teal);
+}
+.avatar.is-sky { background: var(--sky2); }
+.avatar svg { width: 28px; height: 28px; }
+.voice-name { font-weight: 700; line-height: 1.5; }
+.voice-meta { font-size: 14px; line-height: 1.6; }
+.voice-title { margin-bottom: 10px; font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--teal); }
+.note { margin-top: 24px; font-size: 14px; text-align: center; }
+
+@media (min-width: 960px) {
+  .voice-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: none; }
+}
+
+/* =========================================================
+   9. 必要な書類と日数（DOCUMENTS）
+   ========================================================= */
+.doc-grid { display: grid; gap: 20px; }
+.doc-card { box-shadow: none; }
+.doc-card.is-cream { background: var(--cream); }
+.doc-card.is-sky   { background: var(--sky); }
+.doc-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.doc-card h3 svg { width: 24px; height: 24px; }
+.doc-card h3 .h-note { font-size: 14px; font-weight: 500; }   /* 見出しの（目安）は小さく */
+
+/* 用意するもの */
+.doc-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--sky2);
+}
+.doc-list li:last-child { border-bottom: none; }
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--mint2);
+  color: var(--teal);
+}
+.check svg { width: 14px; height: 14px; }
+.doc-list strong { display: block; line-height: 1.7; }
+.doc-list .sub { display: block; font-size: 14px; line-height: 1.7; }
+
+/* 手続きにかかる日数 */
+.days-list li { padding: 14px 0; border-bottom: 1px dashed var(--sky2); }
+.days-list li:last-child { border-bottom: none; }
+.days-list .from { display: block; font-size: 15px; }
+.days-list .days { font-size: 20px; font-weight: 700; color: var(--teal); }
+
+/* 小さな補足 */
+.doc-small {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-s);
+  background: var(--white);
+  font-size: 14px;
+}
+
+@media (min-width: 960px) {
+  .doc-grid { grid-template-columns: 3fr 2fr; gap: 28px; align-items: start; }
+}
+
+/* =========================================================
+   10. よくある質問（FAQ）
+   ========================================================= */
+.faq-list { display: grid; gap: 12px; max-width: 800px; margin: 0 auto; }
+.faq {
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 18px 20px;
+  font-weight: 700;
+  line-height: 1.7;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq .q, .faq .a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+}
+.faq .q { background: var(--teal); color: var(--white); }
+.faq .a { background: var(--mint2); color: var(--teal); }
+.faq .q-text { flex: 1; }
+/* ＋（開くと－になる） */
+.faq .toggle { position: relative; flex-shrink: 0; width: 20px; height: 20px; }
+.faq .toggle::before, .faq .toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal);
+  transform: translate(-50%, -50%);
+}
+.faq .toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq[open] .toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq-answer { display: flex; gap: 14px; padding: 0 20px 22px; }
+.faq-answer p { flex: 1; }
+
+/* =========================================================
+   11. 問い合わせ（CONTACT）
+   ========================================================= */
+#contact::before { border-bottom-left-radius: 0; }   /* 下はフッターとつながるので丸くしない */
+.contact-lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 560px;
+  margin: -20px auto 40px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--teal);
+}
+.contact-lead svg { width: 22px; height: 22px; flex-shrink: 0; }
+.contact-grid { display: grid; gap: 20px; }
+.contact-card { scroll-margin-top: 16px; }
+.contact-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--teal);
+}
+.contact-card h3 .icon-circle { width: 48px; height: 48px; }
+.contact-card h3 .icon-circle svg { width: 24px; height: 24px; }
+.contact-card > .btn { width: 100%; margin-top: 20px; }
+.small-note { margin-top: 12px; font-size: 14px; line-height: 1.7; text-align: center; }
+
+/* --- フォーム（見た目だけ。実際には送信しない） --- */
+.form { display: grid; gap: 22px; margin-top: 8px; }
+.field label, .field legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.field fieldset { margin: 0; padding: 0; border: none; }
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+.badge.req { background: var(--teal); color: var(--white); }
+.badge.opt { background: var(--sky); color: var(--teal); }
+.hint { margin-top: 6px; font-size: 14px; line-height: 1.7; }
+.input, .select {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border: 2px solid var(--sky2);
+  border-radius: var(--radius-s);
+  background: var(--white);
+  font-size: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.input::placeholder { color: var(--text); opacity: .5; }
+.input:focus, .select:focus { outline: none; border-color: var(--teal); }
+.select-wrap { position: relative; }
+.select-wrap::after {   /* 下向きの矢印 */
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* 連絡方法（LINE／メール）の選択 */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field .choice { display: block; position: relative; margin: 0; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  border: 2px solid var(--sky2);
+  border-radius: var(--radius-s);
+  background: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+}
+.choice input:checked + span { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.choice input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* 「メール」を選んだときだけ、メールアドレスの欄を出す */
+.email-field { display: none; }
+.form:has(#c-mail:checked) .email-field { display: block; }
+
+.form .btn { width: 100%; margin-top: 4px; }
+
+/* 「この内容で聞いてみる」を押したあとのお礼 */
+.thanks { display: none; padding: 28px 8px 8px; text-align: center; scroll-margin-top: 120px; }
+.thanks:target { display: block; }
+.contact-card:has(.thanks:target) .form { display: none; }
+.thanks .icon-circle { margin: 0 auto 16px; background: var(--mint2); }
+.thanks h4 { margin-bottom: 8px; font-size: 19px; color: var(--teal); }
+
+/* --- 店の場所と営業時間 --- */
+.shop { margin-top: 20px; }
+.shop-title { margin-bottom: 8px; font-size: 19px; font-weight: 700; color: var(--teal); }
+.shop .en { margin-bottom: 4px; }
+.shop-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.shop-info div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--sky2);
+}
+.shop-info div:last-child { border-bottom: none; }
+.shop-info dt { font-weight: 700; color: var(--teal); }
+.shop-photo { aspect-ratio: 3 / 2; height: auto; border-radius: var(--radius-m); }
+@media (min-width: 960px) {
+  .contact-grid { grid-template-columns: 2fr 3fr; gap: 28px; align-items: start; }
+  .contact-card { padding: 36px 32px; }
+  .shop { margin-top: 28px; padding: 36px 32px; }
+  .shop-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+}
+
+/* =========================================================
+   フッター
+   ========================================================= */
+.site-footer { padding: 48px 0 40px; background: var(--white); text-align: center; }
+.site-footer .brand { font-size: 18px; }
+.site-footer .en { display: block; margin: 6px 0 0; font-size: 11px; }
+.disclaimer {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.photo-note { margin-top: 12px; font-size: 12px; }
+.copy { margin-top: 16px; font-size: 12px; letter-spacing: 0.1em; }
+/* パソコン：横1列に並べる（1列に収まる幅から） */
+@media (min-width: 1100px) {
+  .site-footer { padding: 32px 0; }
+  .foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
+  .foot-row > * { flex-shrink: 0; margin: 0; }
+  .site-footer .foot-row * { white-space: nowrap; text-wrap: nowrap; }
+  .site-footer .disclaimer { padding: 8px 18px; font-size: 13px; }
+  .site-footer .copy { letter-spacing: 0.06em; }
+}
+
+/* =========================================================
+   画面の下に固定するボタン
+   ========================================================= */
+.fixed-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -6px 24px rgba(68, 82, 90, 0.08);
+}
+.fixed-cta .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 640px; margin: 0 auto; }
+.fixed-cta .btn { padding: 8px 10px; gap: 6px; font-size: 15px; letter-spacing: 0.02em; box-shadow: none; }
+.fixed-cta .btn svg { width: 20px; height: 20px; }
+
+@media (max-width: 420px) {
+  .fixed-cta .inner { gap: 8px; }
+  .fixed-cta .btn { padding: 8px 6px; font-size: 14px; letter-spacing: 0; }
+  .fixed-cta .btn svg { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     ヘッダー（店名を文字だけで表示・メニューなし）
+     ========================================================= -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top">くるま買取 しらかば</a>
+    <span class="brand-sub">札幌の車買取専門店</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- =========================================================
+       1. ファーストビュー
+       ========================================================= -->
+  <section class="hero" aria-label="はじめに">
+    <div class="container hero-grid">
+
+      <!-- 一言（「、」のあとは必ず改行。後半は、幅が足りないときだけ「まずは金額だけ／聞いてみませんか」で改行） -->
+      <div class="hero-title">
+        <h1>はじめての売却でも、<br>まずは金額だけ<wbr>聞いてみませんか</h1>
+      </div>
+
+      <!-- 写真（1枚だけ：車と女性） -->
+      <div class="photo-set hero-photo">
+        <div class="hero-frame">
+          <img class="photo" src="images/01-owner.jpg" width="1536" height="1024" alt="ミント色の小さな車のそばに立ち、車を見つめてほほえむ女性">
+        </div>
+      </div>
+
+      <!-- 短い文とボタン -->
+      <div class="hero-body">
+        <p>LINEやフォームで、気軽にどうぞ。<wbr>電話なしでやりとりできます。</p>
+        <div class="hero-actions">
+          <div class="btn-row">
+            <a class="btn" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5Z"/></svg>
+              LINEで聞いてみる
+            </a>
+            <a class="btn" href="#form-area">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+              フォームで聞いてみる
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- /1. ファーストビュー -->
+
+
+  <!-- =========================================================
+       2. お悩み共感（WORRIES）
+       ========================================================= -->
+  <section class="section sheet" id="worries">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Worries</p>
+        <h2>こんなこと、<wbr>気になっていませんか？</h2>
+      </div>
+      <ul class="worry-grid">
+        <li class="worry reveal">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span>
+          <p>いくらで売れるか<wbr>分からない</p>
+        </li>
+        <li class="worry reveal">
+          <span class="icon-circle is-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg></span>
+          <p>一人で行くのが<wbr>不安</p>
+        </li>
+        <li class="worry reveal">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <p>電話が<wbr>しつこそう</p>
+        </li>
+        <li class="worry reveal">
+          <span class="icon-circle is-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2.5h4"/></svg></span>
+          <p>その場で<wbr>決めさせられそう</p>
+        </li>
+      </ul>
+      <p class="worry-answer reveal">しらかばは、<wbr><strong>はじめての方</strong>にこそ<wbr>安心してほしいお店です。</p>
+    </div>
+  </section>
+  <!-- /2. お悩み共感 -->
+
+
+  <!-- =========================================================
+       3. 3つの約束（PROMISE）
+       ========================================================= -->
+  <section class="section panel panel-sky to-right gap-top" id="promise">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Promise</p>
+        <h2>安心して聞ける、<wbr>3つの約束</h2>
+      </div>
+      <div class="promise-grid">
+        <article class="card promise reveal">
+          <span class="num">01</span>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M4 4l16 16"/></svg></span>
+          <h3>しつこい営業電話を<wbr>しません</h3>
+          <p>ご連絡は、<wbr>お客様が<wbr>選んだ方法だけです。</p>
+        </article>
+        <article class="card promise reveal">
+          <span class="num">02</span>
+          <span class="icon-circle is-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg></span>
+          <h3>査定だけでも<wbr>歓迎です</h3>
+          <p>売るかどうかは、<wbr>ゆっくり<wbr>決めてください。</p>
+        </article>
+        <article class="card promise reveal">
+          <span class="num">03</span>
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5Z"/><path d="M7 10h10M7 13.5h6"/></svg></span>
+          <h3>金額の理由を<wbr>説明します</h3>
+          <p>どこを見て決めたのか、<wbr>やさしい言葉で<wbr>お話しします。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- /3. 3つの約束 -->
+
+
+  <!-- =========================================================
+       4. 問い合わせボタン（1回目）※英字の見出しはなし
+       ========================================================= -->
+  <section class="cta-band" aria-label="まずは金額だけ知りたい方へ">
+    <div class="container">
+      <div class="cta-box reveal">
+        <img class="photo cta-photo" src="images/03-consultation.jpg" width="1536" height="1024" loading="lazy" alt="担当者がタブレットを見せながら、女性に査定の内容を説明している様子">
+        <div class="cta-text">
+          <h2>まずは金額だけ<wbr>知りたい方へ</h2>
+          <p>車の種類と年式が分かれば、<wbr>大丈夫です。</p>
+          <div class="btn-row">
+            <a class="btn" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5Z"/></svg>
+              LINEで聞いてみる
+            </a>
+            <a class="btn" href="#form-area">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+              フォームで聞いてみる
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /4. 問い合わせボタン（1回目） -->
+
+
+  <!-- =========================================================
+       5. 買取の流れ（FLOW）
+       ========================================================= -->
+  <section class="section sheet" id="flow">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Flow</p>
+        <h2>売るまでの流れは、<wbr>4つだけ</h2>
+      </div>
+      <ol class="flow-list">
+        <li class="flow-item reveal">
+          <div class="step-num"><small>STEP</small><span>1</span></div>
+          <h3>問い合わせ</h3>
+          <p>LINEかフォームで、<wbr>車のことを<wbr>教えてください。</p>
+        </li>
+        <li class="flow-item reveal">
+          <div class="step-num"><small>STEP</small><span>2</span></div>
+          <h3>査定</h3>
+          <p>お店に来ていただくか、<wbr>こちらから<wbr>うかがいます。</p>
+        </li>
+        <li class="flow-item reveal">
+          <div class="step-num"><small>STEP</small><span>3</span></div>
+          <h3>金額の説明</h3>
+          <p>金額と、<wbr>その理由を<wbr>お伝えします。</p>
+        </li>
+        <li class="flow-item reveal">
+          <div class="step-num"><small>STEP</small><span>4</span></div>
+          <h3>手続きと入金</h3>
+          <p>書類は一緒に確認します。<wbr>お支払いは<wbr>現金か振り込みを<wbr>選べます。</p>
+        </li>
+      </ol>
+      <div class="flow-note reveal">
+        <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg></span>
+        <p>査定から手続きまで、<wbr><strong>同じ担当者</strong>が<wbr>対応します。</p>
+      </div>
+    </div>
+  </section>
+  <!-- /5. 買取の流れ -->
+
+
+  <!-- =========================================================
+       6. 金額の決まり方（PRICE）
+       ========================================================= -->
+  <section class="section panel panel-mint to-left gap-top" id="price">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Price</p>
+        <h2>金額は、<wbr>こうして決まります</h2>
+        <p class="lead">主に、<wbr>この3つを見ています。</p>
+      </div>
+      <ul class="price-grid">
+        <li class="card price-item reveal">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.5V13l2-4.5A2 2 0 0 1 7.3 7.3h9.4a2 2 0 0 1 1.8 1.2l2 4.5v2.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg></span>
+          <div>
+            <h3>車の種類と年式</h3>
+            <p>どんな車で、<wbr>いつ作られたか。</p>
+          </div>
+        </li>
+        <li class="card price-item reveal">
+          <span class="icon-circle is-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><circle cx="12" cy="17" r="1"/></svg></span>
+          <div>
+            <h3>走った距離</h3>
+            <p>メーターの<wbr>数字を見ます。</p>
+          </div>
+        </li>
+        <li class="card price-item reveal">
+          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+          <div>
+            <h3>車の状態</h3>
+            <p>キズやへこみ、<wbr>車内の<wbr>きれいさ。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <!-- /6. 金額の決まり方 -->
+
+
+  <!-- =========================================================
+       7. 買い取れる車（CARS）
+       ========================================================= -->
+  <section class="section" id="cars">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Cars</p>
+        <h2>どんな車も、<wbr>聞かせてください</h2>
+      </div>
+      <div class="cars-grid">
+        <!-- ① いちばん伝えたい一言 -->
+        <p class="car-quote">大切に乗ってきた車を、<wbr><span class="nowrap">ていねいに拝見します。</span></p>
+
+        <!-- 写真：車をていねいに見る担当者 -->
+        <div class="photo-set cars-photo-set">
+          <img class="photo cars-photo" src="images/04-inspection.jpg" width="1536" height="1024" loading="lazy" alt="担当者がしゃがんで、車のドアを布でやさしくふきながら確かめている様子">
+          <p class="photo-word">キズも、思い出のひとつです。</p>
+        </div>
+
+        <div class="car-info">
+          <!-- ② 車の種類 -->
+          <ul class="car-types">
+            <li class="car-type">
+              <span class="icon-circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-5l2.5-6.5A2 2 0 0 1 9.4 8h9.2a2 2 0 0 1 1.7 1l3.2 5.3 2.6.9a1.5 1.5 0 0 1 1 1.4V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/><circle cx="10" cy="22" r="2.3"/><circle cx="22" cy="22" r="2.3"/></svg></span>
+              軽自動車
+            </li>
+            <li class="car-type">
+              <span class="icon-circle is-mint"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-4l3-5.5A2 2 0 0 1 8.8 10.5h11a2 2 0 0 1 1.6.8l3.4 4.2 2.4.8a1.5 1.5 0 0 1 1 1.4V21a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><circle cx="9.5" cy="22" r="2.3"/><circle cx="22.5" cy="22" r="2.3"/></svg></span>
+              コンパクトカー
+            </li>
+            <li class="car-type">
+              <span class="icon-circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-3.5l4.5-4.8a2 2 0 0 1 1.4-.6h11.4a2 2 0 0 1 1.5.7l2.7 3.2 3.6.8a1.5 1.5 0 0 1 1.2 1.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><circle cx="9" cy="22" r="2.3"/><circle cx="23" cy="22" r="2.3"/></svg></span>
+              外車
+            </li>
+          </ul>
+          <p class="car-more">このほかの車も、<wbr>どれでも大丈夫です。</p>
+
+          <!-- ③ こんな車も -->
+          <div class="car-ok-box">
+          <p class="car-ok-title">こんな車も、ご相談ください</p>
+          <ul class="car-ok">
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>古い車</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>走った距離が多い車</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>キズやへこみがある車</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>下回りにサビがある車</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>事故にあった車</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>車検が切れた車</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>動かない車</li>
+          </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /7. 買い取れる車 -->
+
+
+  <!-- =========================================================
+       8. お客様の声（VOICE）※内容はすべて架空
+       ========================================================= -->
+  <section class="section panel panel-sky to-right gap-bottom" id="voice">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Voice</p>
+        <h2>お客様の声</h2>
+        <p class="lead">はじめて車を売った方の<wbr>お話です。</p>
+      </div>
+      <div class="voice-grid">
+        <article class="card reveal">
+          <div class="voice-head">
+            <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg></span>
+            <div>
+              <p class="voice-name">S.Aさん</p>
+              <p class="voice-meta">20代・軽自動車</p>
+            </div>
+          </div>
+          <p class="voice-title">電話なしで、<wbr>最後まで<wbr>やりとりできました</p>
+          <p>電話が苦手なので、<wbr>LINEだけで<wbr>済んで助かりました。<wbr>お金もその日に<wbr>受け取れました。</p>
+        </article>
+        <article class="card reveal">
+          <div class="voice-head">
+            <span class="avatar is-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg></span>
+            <div>
+              <p class="voice-name">M.Kさん</p>
+              <p class="voice-meta">30代・コンパクトカー</p>
+            </div>
+          </div>
+          <p class="voice-title">急かされず、<wbr>ゆっくり決められました</p>
+          <p>金額の理由を<wbr>聞いてから、<wbr>家族と相談して<wbr>決めました。<wbr>返事を待ってもらえて<wbr>安心でした。</p>
+        </article>
+        <article class="card reveal">
+          <div class="voice-head">
+            <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg></span>
+            <div>
+              <p class="voice-name">Y.Hさん</p>
+              <p class="voice-meta">50代・セダン</p>
+            </div>
+          </div>
+          <p class="voice-title">父の車の手続きも、<wbr>一緒に進めてもらえました</p>
+          <p>亡くなった父の<wbr>名義で、<wbr>何から始めればいいか<wbr>分かりませんでした。<wbr>書類を一つずつ<wbr>教えてもらえて、<wbr>父が大切にしていた車も<wbr>ていねいに<wbr>見てもらえました。</p>
+        </article>
+      </div>
+      <p class="note">※お客様の声は、<wbr>制作見本のための<wbr>架空の内容です。</p>
+    </div>
+  </section>
+  <!-- /8. お客様の声 -->
+
+
+  <!-- =========================================================
+       9. 必要な書類と日数（DOCUMENTS）
+       ========================================================= -->
+  <section class="section sheet" id="documents">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Documents</p>
+        <h2>用意するものと、<wbr>かかる日数</h2>
+        <p class="lead">分からなくても、<wbr>担当者が<wbr>一緒に確認します。</p>
+      </div>
+      <div class="doc-grid">
+
+        <!-- 用意するもの -->
+        <div class="card doc-card is-cream reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>用意するもの</h3>
+          <!-- 最低限この3つだけ -->
+          <ul class="doc-list">
+            <li><span class="check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg></span>
+              <div><strong>車検証</strong><span class="sub">車検証入れごと、<wbr>そのままお持ちください。</span></div></li>
+            <li><span class="check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg></span>
+              <div><strong>印鑑</strong><span class="sub">役所に登録した<wbr>はんこです。</span></div></li>
+            <li><span class="check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg></span>
+              <div><strong>印鑑証明書</strong><span class="sub">発行から<wbr>3か月以内のものです。</span></div></li>
+          </ul>
+          <p class="doc-small">ローンが<wbr>残っているときや、<wbr>書類のことで<wbr>分からないときは、<wbr>気軽に聞いてください。</p>
+        </div>
+
+        <!-- 手続きにかかる日数（買取の流れの4つのステップに合わせる） -->
+        <div class="card doc-card is-sky reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>手続きにかかる日数<wbr><small class="h-note nowrap">（目安）</small></span></h3>
+          <ul class="days-list">
+            <li><span class="from">問い合わせへのお返事</span><span class="days">当日〜翌日</span></li>
+            <li><span class="from">査定<wbr><span class="nowrap">（車を見る時間）</span></span><span class="days">30〜60分ほど</span></li>
+            <li><span class="from">売るかどうか決める</span><span class="days">ゆっくりで大丈夫</span></li>
+            <li><span class="from">入金<wbr><span class="nowrap">（書類と車をお預かりした日）</span></span><span class="days">当日</span></li>
+          </ul>
+          <p class="doc-small">お支払いは、<wbr>その場での現金か、<wbr>当日の振り込みを<wbr>選べます。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- /9. 必要な書類と日数 -->
+
+
+  <!-- =========================================================
+       10. よくある質問（FAQ）※押すと答えが開く
+       ========================================================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">FAQ</p>
+        <h2>よくある質問</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq reveal">
+          <summary><span class="q">Q</span><span class="q-text">ローンが<wbr>残っていても、<wbr>売れますか？</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><span class="a">A</span><p>はい、売れます。<wbr>ローン会社との<wbr>やりとりも、<wbr>お手伝いします。</p></div>
+        </details>
+        <details class="faq reveal">
+          <summary><span class="q">Q</span><span class="q-text">家族や、<wbr>亡くなった方の<wbr>名義の車でも、<wbr>売れますか？</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><span class="a">A</span><p>売れます。<wbr>名義によって<wbr>用意する書類が<wbr>変わるので、<wbr>まずは気軽に<wbr>聞いてください。<wbr>手続きも<wbr>一緒に進めます。</p></div>
+        </details>
+        <details class="faq reveal">
+          <summary><span class="q">Q</span><span class="q-text">車検が<wbr>切れていても、<wbr>大丈夫ですか？</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><span class="a">A</span><p>大丈夫です。<wbr>車を動かさなくても、<wbr>担当者が<wbr>ご自宅などへ<wbr>うかがいます。</p></div>
+        </details>
+        <details class="faq reveal">
+          <summary><span class="q">Q</span><span class="q-text">査定のあとに<wbr>断っても、<wbr>大丈夫ですか？</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><span class="a">A</span><p>もちろん大丈夫です。<wbr>お金はかかりません。<wbr>そのあと、<wbr>営業の連絡もしません。</p></div>
+        </details>
+        <details class="faq reveal">
+          <summary><span class="q">Q</span><span class="q-text">車に<wbr>くわしくなくても、<wbr>大丈夫ですか？</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><span class="a">A</span><p>大丈夫です。<wbr>車検証の写真があれば、<wbr>こちらで確認します。</p></div>
+        </details>
+        <details class="faq reveal">
+          <summary><span class="q">Q</span><span class="q-text">お金は<wbr>いつ<wbr>受け取れますか？</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><span class="a">A</span><p>書類と車を<wbr>お預かりした<wbr>その日に、<wbr>現金か振り込みで<wbr>お支払いします。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <!-- /10. よくある質問 -->
+
+
+  <!-- =========================================================
+       11. 問い合わせ（CONTACT）
+       ========================================================= -->
+  <section class="section panel panel-mint to-right" id="contact">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="en">Contact</p>
+        <h2>まずは金額だけ、<wbr>聞いてみませんか</h2>
+      </div>
+      <p class="contact-lead reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <span>電話なしで<wbr>やりとりできます</span>
+      </p>
+
+      <div class="contact-grid">
+
+        <!-- LINE（見た目だけ） -->
+        <div class="card contact-card reveal" id="line-area">
+          <h3>
+            <span class="icon-circle is-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5Z"/></svg></span>
+            <span>LINEで<wbr>聞いてみる</span>
+          </h3>
+          <p>友だち追加をして、<wbr>車の種類や年式を<wbr>送るだけです。</p>
+          <button type="button" class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5Z"/></svg>
+            LINEで聞いてみる
+          </button>
+          <p class="small-note">※制作見本のため、<wbr>LINEにはつながりません。</p>
+        </div>
+
+        <!-- フォーム（見た目だけ） -->
+        <div class="card contact-card reveal" id="form-area">
+          <h3>
+            <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span>フォームで<wbr>聞いてみる</span>
+          </h3>
+          <p>分かるところだけで大丈夫です。</p>
+
+          <form class="form">
+            <!-- 名前 -->
+            <div class="field">
+              <label for="f-name">お名前 <span class="badge req">必須</span></label>
+              <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="例：田中 花子">
+            </div>
+            <!-- 車の種類 -->
+            <div class="field">
+              <label for="f-type">車の種類 <span class="badge opt">分かれば</span></label>
+              <div class="select-wrap">
+                <select class="select" id="f-type" name="type">
+                  <option value="">選んでください</option>
+                  <option>軽自動車</option>
+                  <option>コンパクトカー</option>
+                  <option>外車</option>
+                  <option>そのほか</option>
+                  <option>よく分からない</option>
+                </select>
+              </div>
+            </div>
+            <!-- 年式 -->
+            <div class="field">
+              <label for="f-year">年式 <span class="badge opt">分かれば</span></label>
+              <input class="input" id="f-year" name="year" type="text" placeholder="例：2021年ごろ">
+              <p class="hint">車検証に書いてあります。</p>
+            </div>
+            <!-- 走行距離 -->
+            <div class="field">
+              <label for="f-km">走行距離 <span class="badge opt">分かれば</span></label>
+              <input class="input" id="f-km" name="km" type="text" placeholder="例：4万kmくらい">
+            </div>
+            <!-- 連絡方法 -->
+            <div class="field">
+              <fieldset>
+                <legend>連絡方法 <span class="badge req">必須</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="contact" id="c-line" value="line" checked><span>LINE</span></label>
+                  <label class="choice"><input type="radio" name="contact" id="c-mail" value="mail"><span>メール</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <!-- メールアドレス（「メール」を選んだときだけ出る） -->
+            <div class="field email-field">
+              <label for="f-mail">メールアドレス <span class="badge req">必須</span></label>
+              <input class="input" id="f-mail" name="mail" type="email" autocomplete="email" inputmode="email" placeholder="例：hanako@example.com">
+            </div>
+            <!-- 送るボタン（押すと、下のお礼が出る） -->
+            <a class="btn" href="#thanks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/></svg>
+              この内容で聞いてみる
+            </a>
+            <p class="small-note">※制作見本のため、<wbr>実際には送信されません。</p>
+          </form>
+
+          <!-- お礼 -->
+          <div class="thanks" id="thanks" role="status">
+            <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <h4>ありがとうございます</h4>
+            <p>選んでいただいた方法で、<wbr>担当者から<wbr>ご連絡します。</p>
+            <p class="small-note">（制作見本のため、<wbr>実際には送信されていません）</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 店の場所と営業時間（住所は架空） -->
+      <div class="card shop reveal">
+        <div class="shop-grid">
+          <div>
+            <p class="en">Shop</p>
+            <h3 class="shop-title">店の場所と営業時間</h3>
+            <dl class="shop-info">
+              <div><dt>場所</dt><dd>札幌市<wbr>〇〇区<wbr>〇〇 <span class="nowrap">1丁目2-3</span><br><small class="nowrap">（架空の住所です）</small></dd></div>
+              <div><dt>営業時間</dt><dd>10:00〜19:00</dd></div>
+              <div><dt>定休日</dt><dd>毎週水曜日</dd></div>
+              <div><dt>出張査定</dt><dd>北海道内<wbr>どこでも<wbr>（無料）</dd></div>
+            </dl>
+          </div>
+          <!-- 店の外観の写真（住所が架空のため、地図は載せない） -->
+          <img class="photo shop-photo" src="images/02-shop.jpg" width="1536" height="1024" loading="lazy" alt="店の外観">
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /11. 問い合わせ -->
+
+</main>
+
+
+<!-- =========================================================
+     フッター（一番下に「制作見本です」の一言）
+     ========================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <!-- パソコンでは横1列、スマホでは縦に並ぶ -->
+    <div class="foot-row">
+      <div class="foot-brand">
+        <p class="brand">くるま買取 しらかば</p>
+        <p class="en">Sapporo</p>
+      </div>
+      <p class="disclaimer">このサイトは架空の店舗を想定した<wbr>制作見本です</p>
+      <p class="photo-note">※写真はAIで作成したイメージです</p>
+      <p class="copy">© KURUMA KAITORI SHIRAKABA</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- =========================================================
+     画面の下に固定するボタン
+     ========================================================= -->
+<nav class="fixed-cta" aria-label="問い合わせボタン">
+  <div class="inner">
+    <a class="btn" href="#contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5Z"/></svg>
+      LINEで聞いてみる
+    </a>
+    <a class="btn" href="#form-area">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+      フォームで聞いてみる
+    </a>
+  </div>
+</nav>
+
+</body>
+</html>
